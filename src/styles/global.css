@@ -1,0 +1,449 @@
+:root {
+  --color-bg: #0b0a08;
+  --color-ivory: #f4f1ea;
+  --color-sand: #cfc6b4;
+  --color-gold: #b9a06a;
+  --color-gold-bright: #e4c98a;
+  --color-charcoal: #1a1815;
+  --font-display: 'Cormorant Garamond', serif;
+  --font-body: 'Inter', sans-serif;
+  --ease-luxury: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* CustomCursor adds this class to <body> only once it has actually
+   mounted and confirmed a fine pointer is present — progressive
+   enhancement, so a JS failure never leaves the visitor without a
+   visible cursor. */
+body.has-custom-cursor,
+body.has-custom-cursor a,
+body.has-custom-cursor button {
+  cursor: none;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  background: var(--color-bg);
+  color: var(--color-ivory);
+  font-family: var(--font-body);
+  overflow-x: hidden;
+}
+
+/* Lenis injects this class on the scrolling element; keep native scrollbar
+   hidden so the illusion of a single continuous cinematic take is not broken */
+html.lenis {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+::selection {
+  background: var(--color-gold);
+  color: var(--color-charcoal);
+}
+
+/* Scrollbar kept minimal, on-brand, not hidden entirely (accessibility) */
+::-webkit-scrollbar {
+  width: 4px;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(217, 197, 154, 0.35);
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.canvas-stage {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+}
+
+.scroll-spacer {
+  position: relative;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.scroll-spacer section {
+  height: 100vh;
+  width: 100%;
+}
+
+/* Overlay UI sits above the canvas but lets pointer events pass through
+   to the 3D scene except on interactive children */
+.hero-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: clamp(24px, 4vw, 64px);
+  pointer-events: none;
+}
+
+.hero-overlay a,
+.hero-overlay button {
+  pointer-events: auto;
+}
+
+.brand-mark {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(18px, 1.6vw, 24px);
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: var(--color-ivory);
+}
+
+.nav-links {
+  display: flex;
+  gap: clamp(16px, 2vw, 40px);
+  font-size: 12px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--color-sand);
+}
+
+.nav-links span {
+  position: relative;
+  cursor: pointer;
+  transition: color 0.4s var(--ease-luxury);
+}
+
+.nav-links span::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 100%;
+  height: 1px;
+  background: var(--color-gold);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.45s var(--ease-luxury);
+}
+
+.nav-links span:hover {
+  color: var(--color-gold);
+}
+
+.nav-links span:hover::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+.top-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.hero-copy {
+  align-self: flex-start;
+  max-width: 640px;
+}
+
+.hero-eyebrow {
+  font-size: 12px;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: var(--color-gold);
+  margin-bottom: 18px;
+  display: block;
+}
+
+.hero-title {
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: clamp(42px, 7vw, 96px);
+  line-height: 1.02;
+  margin: 0 0 20px;
+  color: var(--color-ivory);
+}
+
+.hero-title em {
+  font-style: italic;
+  color: var(--color-gold);
+}
+
+.hero-subtitle {
+  font-size: clamp(14px, 1.1vw, 17px);
+  font-weight: 300;
+  color: var(--color-sand);
+  line-height: 1.7;
+  max-width: 460px;
+}
+
+.scroll-cue {
+  align-self: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  color: var(--color-sand);
+  font-size: 11px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+}
+
+.scroll-cue .line {
+  width: 1px;
+  height: 48px;
+  background: linear-gradient(to bottom, var(--color-gold), transparent);
+  overflow: hidden;
+  position: relative;
+}
+
+.scroll-cue .line::after {
+  content: '';
+  position: absolute;
+  top: -100%;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: var(--color-ivory);
+  animation: scrollDrip 2.4s var(--ease-luxury) infinite;
+}
+
+@keyframes scrollDrip {
+  0% {
+    top: -100%;
+  }
+  60% {
+    top: 100%;
+  }
+  100% {
+    top: 100%;
+  }
+}
+
+.chapter-index {
+  align-self: flex-end;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  text-align: right;
+}
+
+.chapter-index .chapter {
+  font-size: 12px;
+  letter-spacing: 0.2em;
+  color: rgba(244, 241, 234, 0.35);
+  transition: color 0.5s var(--ease-luxury), letter-spacing 0.5s var(--ease-luxury);
+}
+
+.chapter-index .chapter.active {
+  color: var(--color-ivory);
+  letter-spacing: 0.3em;
+}
+
+.loading-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  background: var(--color-bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.loading-mark {
+  font-family: var(--font-display);
+  letter-spacing: 0.4em;
+  font-size: 14px;
+  text-transform: uppercase;
+  color: var(--color-sand);
+}
+
+.loading-bar {
+  width: 200px;
+  height: 1px;
+  background: rgba(244, 241, 234, 0.15);
+  overflow: hidden;
+}
+
+.loading-bar-fill {
+  height: 100%;
+  background: var(--color-gold);
+  transform-origin: left;
+}
+
+.loading-percent {
+  font-family: var(--font-body);
+  font-size: 11px;
+  letter-spacing: 0.15em;
+  color: rgba(207, 198, 180, 0.5);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Reduced motion & low-power device fallback */
+@media (prefers-reduced-motion: reduce) {
+  .scroll-cue .line::after {
+    animation: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .hero-copy {
+    max-width: 100%;
+  }
+  .chapter-index {
+    display: none; /* simplify chrome on small screens */
+  }
+}
+
+/* ----------------------------------------------------------------------
+   Film grain overlay — a very fine, animated noise texture sitting above
+   everything else. This is the single cheapest change that makes a WebGL
+   scene stop feeling like "software" and start feeling like "film".
+   Pure CSS, no runtime cost beyond a tiny repeating background-position
+   animation. ---------------------------------------------------------- */
+.grain-overlay {
+  position: fixed;
+  inset: -100px;
+  z-index: 9;
+  pointer-events: none;
+  opacity: 0.035;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation: grainShift 8s steps(8) infinite;
+}
+
+@keyframes grainShift {
+  0% { transform: translate(0, 0); }
+  12.5% { transform: translate(-2%, 2%); }
+  25% { transform: translate(2%, -2%); }
+  37.5% { transform: translate(-3%, -1%); }
+  50% { transform: translate(3%, 1%); }
+  62.5% { transform: translate(-1%, 3%); }
+  75% { transform: translate(1%, -3%); }
+  87.5% { transform: translate(2%, 2%); }
+  100% { transform: translate(0, 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .grain-overlay {
+    animation: none;
+  }
+}
+
+/* ----------------------------------------------------------------------
+   Custom cursor — a soft gold ring with a small solid core, damped toward
+   the pointer position in JS for a slightly trailing, weighted feel
+   rather than a hard 1:1 snap. Scales up over interactive elements.
+   ---------------------------------------------------------------------- */
+.custom-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 20;
+  width: 28px;
+  height: 28px;
+  margin: -14px 0 0 -14px;
+  border: 1px solid var(--color-gold);
+  border-radius: 50%;
+  pointer-events: none;
+  will-change: transform;
+  transition: width 0.35s var(--ease-luxury), height 0.35s var(--ease-luxury),
+    margin 0.35s var(--ease-luxury), border-color 0.35s var(--ease-luxury),
+    opacity 0.3s ease;
+}
+
+.custom-cursor::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 3px;
+  height: 3px;
+  background: var(--color-gold-bright);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.custom-cursor.is-hovering {
+  width: 52px;
+  height: 52px;
+  margin: -26px 0 0 -26px;
+  border-color: var(--color-gold-bright);
+}
+
+/* ----------------------------------------------------------------------
+   Scroll progress rail — a slender vertical line tracking overall
+   progress through the piece, independent of the discrete chapter index.
+   ---------------------------------------------------------------------- */
+.scroll-rail {
+  position: fixed;
+  right: clamp(16px, 2.4vw, 28px);
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 3;
+  width: 1px;
+  height: 140px;
+  background: rgba(244, 241, 234, 0.12);
+  pointer-events: none;
+}
+
+.scroll-rail-fill {
+  width: 100%;
+  background: linear-gradient(to bottom, var(--color-gold), var(--color-gold-bright));
+  transform-origin: top;
+}
+
+@media (max-width: 768px) {
+  .scroll-rail {
+    display: none;
+  }
+}
+
+/* ----------------------------------------------------------------------
+   Enter Gallery CTA — a small magnetic-feeling button under the hero
+   copy. The "magnetism" is a subtle translate driven by pointer
+   proximity in JS; CSS just handles the resting state and hover ring.
+   ---------------------------------------------------------------------- */
+.enter-cta {
+  position: relative;
+  margin-top: 34px;
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  background: transparent;
+  border: 1px solid rgba(244, 241, 234, 0.3);
+  border-radius: 999px;
+  padding: 14px 28px;
+  color: var(--color-ivory);
+  font-family: var(--font-body);
+  font-size: 11px;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  cursor: pointer;
+  will-change: transform;
+  transition: border-color 0.5s var(--ease-luxury), background 0.5s var(--ease-luxury);
+}
+
+.enter-cta:hover {
+  border-color: var(--color-gold);
+  background: rgba(185, 160, 106, 0.08);
+}
+
+.enter-cta .enter-cta-arrow {
+  display: inline-block;
+  transition: transform 0.5s var(--ease-luxury);
+}
+
+.enter-cta:hover .enter-cta-arrow {
+  transform: translateX(4px);
+}
